@@ -1,0 +1,26 @@
+Host check OK: some=0.01, full=0.0, MemAvailable=35274392 kB
+PASS source scan (heuristic pre-filter; 7 files, local imports included)
+PASS lake build Erdos1056.Main Erdos1056.Witnesses
+PASS pinned packages (lake-manifest.json)
+PASS kernel replay (leanchecker) Erdos1056.Defs Erdos1056.Explicit Erdos1056.ExplicitLarge Erdos1056.KernelCert Erdos1056.Main Erdos1056.Theory Erdos1056.Witnesses
+PASS axioms Erdos1056.allModProdEqualsOne_iff_factorial_modEq: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.exists_canonical_of_allModProdEqualsOne: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.nontrivial_of_canonical_ge_two: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.exists_nontrivial_of_succ: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.wilson_factorial_reflection_zmod: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.allModProdEqualsOne_reflect: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.noll_simmons_of_allModProdEqualsOne: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.noll_simmons_prepend_zero: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.infinitely_many_primes_k3: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.infinitely_many_primes_noll_simmons_5: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.prime_of_lucas: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.modProdFast64_eq: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.erdos_1056_seven_to_thirteen: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.erdos_1056_seven_to_thirteen_upstream: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.erdos_1056_two_to_thirteen: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.erdos_1056_two_to_thirteen_upstream: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.noll_simmons_up_to_fourteen: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.noll_simmons_k13_explicit: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos1056.noll_simmons_k14_explicit: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+INFO statement fidelity: not kernel-checked (no --bridge)
+RESULT: PASS

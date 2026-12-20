@@ -1,0 +1,6 @@
+Erdős Problem #1056 — Verified Structural Theorems and Kernel-Checked Extension to k = 13
+Copyright 2026 Nicolas Fernando Martini
+
+The problem definition `AllModProdEqualsOne` and upstream target signatures follow
+google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1056.lean,
+commit e688457d92e4b8e29c5b1d9929df72c01d00191a), licensed under Apache-2.0.

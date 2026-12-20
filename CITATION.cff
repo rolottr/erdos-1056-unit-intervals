@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Verified Structural Theorems and Kernel-Checked Extension to k = 13 (Erdős Problem #1056)"
+type: software
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "Apache-2.0"
+repository-code: "https://github.com/rolottr/erdos-1056-unit-intervals"
+authors:
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: "nmartini.dev@gmail.com"
+    alias: "rolottr"
+abstract: >-
+  Lean 4 formalization of structural theorems on Erdős Problem #1056 (factorial-residue
+  equivalence, localization, upstream non-degeneracy, Wilson reflection symmetry, and
+  infinitely many primes for k = 3 and Noll-Simmons m = 5) together with pure-kernel
+  explicit witnesses extending FormalConjectures from k <= 6 to k = 13 (and Noll-Simmons
+  collisions up to m = 14) using zero native_decide and standard axioms only. The general
+  unbounded conjectures remain open.
+keywords:
+  - Erdős problems
+  - Erdős #1056
+  - Lean 4
+  - Noll-Simmons
+  - OEIS A060427

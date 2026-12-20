@@ -1,0 +1,39 @@
+CHECK_FAIL: k=8, p=599: (b[8]-1)! mod p = 262 != 175
+CHECK_FAIL: Wilson reflection failed at p=3, r=0: lhs=2, rhs=1
+CHECK_FAIL: k=2, p=11: b[0]=1 < 2
+CHECK_FAIL: k=2: p=561 is not prime
+SELF_TEST_CAUGHT: bad_boundary_off_by_one
+SELF_TEST_CAUGHT: wrong_wilson_sign
+SELF_TEST_CAUGHT: length_1_interval_spacing
+SELF_TEST_CAUGHT: composite_carmichael_561
+SELF_TEST: PASS (all 4 planted failures rejected)
+CHECK wilson_reflection (all primes <= 200): PASS (4227 pairs checked)
+CHECK equivalence_and_spacing (all primes <= 100): PASS (267 collision classes checked)
+CHECK infinite_k3_construction (r=30m+7): PASS (4 prime witnesses verified)
+  k3_witness r=7 p=5039 b=[2, 8, 5032, 5038]
+  k3_witness r=7 p=5039 b=[2, 8, 5032, 5038]
+  k3_witness r=37 p=53 b=[2, 16, 38, 52]
+  k3_witness r=67 p=89 b=[2, 22, 68, 88]
+WITNESS k= 2 p=       11 c=        2 ns= 3 sha256=b3bf461476c898c2 PASS
+WITNESS k= 3 p=       17 c=        1 ns= 5 sha256=69e8139f6ff396aa PASS
+WITNESS k= 4 p=       23 c=        1 ns= 6 sha256=bffc2675cda609d4 PASS
+WITNESS k= 5 p=       71 c=       70 ns= 6 sha256=f99414b441303a07 PASS
+WITNESS k= 6 p=       71 c=       70 ns= 7 sha256=4d1ae58cae1f1c69 PASS
+WITNESS k= 7 p=      599 c=      175 ns= 8 sha256=722682006df5b21e PASS
+WITNESS k= 8 p=      599 c=      175 ns= 9 sha256=f728fa782943bf8d PASS
+WITNESS k= 9 p=     3011 c=        1 ns=11 sha256=aa60b04840ac8d81 PASS
+WITNESS k=10 p=    27901 c=    20268 ns=11 sha256=c0213f7559084d1e PASS
+WITNESS k=11 p=    52163 c=        1 ns=13 sha256=0c0fd150a44607a7 PASS
+WITNESS k=12 p=   778699 c=   394020 ns=13 sha256=0d74fdd8b1e92344 PASS
+WITNESS k=13 p=  2374649 c=  2374648 ns=14 sha256=96e64c7e304adb18 PASS
+WITNESS k=14 p= 10428007 c=  8978998 ns=15 sha256=ad2387a5657840ad PASS
+WITNESS k=15 p= 34614961 c= 33919633 ns=16 sha256=28d1c3e3b9f0922e PASS
+WITNESS k=16 p=169916011 c=140320727 ns=17 sha256=259a65e804cac1fd PASS
+LUCAS_CERTIFICATES:
+  p=599 witness_a=7 prime_factors(p-1)=[2, 13, 23]
+  p=3011 witness_a=2 prime_factors(p-1)=[2, 5, 7, 43]
+  p=27901 witness_a=2 prime_factors(p-1)=[2, 3, 5, 31]
+  p=52163 witness_a=2 prime_factors(p-1)=[2, 11, 2371]
+  p=778699 witness_a=3 prime_factors(p-1)=[2, 3, 43261]
+  p=2374649 witness_a=3 prime_factors(p-1)=[2, 296831]
+ALL_CHECKS: PASS
