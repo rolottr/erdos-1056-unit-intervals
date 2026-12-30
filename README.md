@@ -6,6 +6,21 @@ Partial formal result for [Erdős Problem #1056](https://www.erdosproblems.com/1
 **Upstream target:** `google-deepmind/formal-conjectures` — `FormalConjectures/ErdosProblems/1056.lean` at commit `e688457d92e4b8e29c5b1d9929df72c01d00191a`  
 **Status:** Partial result (the general unbounded conjectures `erdos_1056` and `erdos_1056.variants.noll_simmons` remain open).
 
+## What changed in v0.2.0
+
+The Lean results below are unchanged. The new [Gate-0 computations](gate0/README.md)
+extend the scan from one million to **2,200,000**. Among 162,661 odd primes,
+17 reach multiplicity 13 when index zero is allowed, and 10 reach 13 using
+positive indices alone. Neither convention reaches 14. Together with the
+existing Lean witness, this puts the least prime for 13 intervals in
+**(2,200,000, 2,374,649]** under either convention. The lower bound is
+computational. No claim is made about the intervening primes.
+
+The release also checks fixed interval widths, centered examples, and
+two finite tests for factorial collisions. Python and C++ independently
+reproduce the same 968 certificate rows, including Paul J. Lee's 16-block
+example. These calculations do not prove an unbounded family.
+
 ## What Is Proved in Lean 4
 
 1. **Factorial-Residue Equivalence (`allModProdEqualsOne_iff_factorial_modEq`):** For a prime $p$ and canonical strictly increasing boundaries $1 \le b_0 < \dots < b_k \le p$, `AllModProdEqualsOne p b` holds if and only if $(b_i - 1)! \equiv (b_j - 1)! \pmod p$ for all $i, j$.
@@ -29,25 +44,37 @@ Partial formal result for [Erdős Problem #1056](https://www.erdosproblems.com/1
 - **Exhaustive odd-prime scan for $p \le 1{,}000{,}000$ (`search/search_1056.c`, `logs/search_1056_1M.log`):** Single-program C Montgomery sieve (now restricted to $p \le 2{,}000{,}000{,}000 < 2^{31}$ for 32-bit carry safety). Confirms minimal primes for **nontrivial** ($|I_i| \ge 2$) $k \in \{7,\dots,12\}$ and equal-factorial collisions $m \in \{9, 11, 13\}$.
 - **Not claimed as proved here:**
   - The general unbounded conjectures `erdos_1056` and `erdos_1056.variants.noll_simmons` remain open.
-  - For nontrivial $k = 13$ and $m = 14$, our logged scan through $1{,}000{,}000$ establishes only $1{,}000{,}000 < p_{\min} \le 2{,}374{,}649$; exact minimality of $2{,}374{,}649$ is attributed to [OEIS A060427](https://oeis.org/A060427).
-  - Without the nontriviality requirement (`2 ≤ b 0`, `|I_i| ≥ 2`), prepending `[1, 2)` yields smaller upstream primes (for example, $k = 10$ at $p = 3{,}011$ and $k = 12$ at $p = 52{,}163$); likewise a 14-way collision may include $0!$. All minimality statements above keep the nontrivial qualifier.
+  - For nontrivial $k = 13$ and $m = 14$, the v0.2.0 scan establishes $2{,}200{,}000 < p_{\min} \le 2{,}374{,}649$; exact minimality of $2{,}374{,}649$ is attributed to [OEIS A060427](https://oeis.org/A060427).
+  - Without the nontriviality requirement (`2 ≤ b 0`, `|I_i| ≥ 2`), prepending `[1, 2)` yields smaller upstream primes (for example, $k = 10$ at $p = 3{,}011$ and $k = 12$ at $p = 52{,}163$); likewise a 14-way collision may include $0!$. The table of Lean witnesses uses the nontrivial convention. The new scan reports both conventions separately.
   - No kernel `--bridge` import against the upstream `formal-conjectures` repository is bundled; statement alignment was checked by independent blind review.
   - Cases $k = 14, 15, 16$ are computational checks only (not Lean-verified).
 
-## Prior Work & Credits
+## Prior work and credits
 
-- `google-deepmind/formal-conjectures` PR #10564 verifies $k \le 6$ ($p = 23$ for $k = 4$, $p = 71$ for $k = 5, 6$).
-- [OEIS A060427](https://oeis.org/A060427) catalogs the minimal primes for equal-factorial collisions; `Paulee314/erdos1056` reports terms $a(15) = 34{,}614{,}961$ and $a(16) = 169{,}916{,}011$ (computational).
-- Three Zenodo notes dated 2026-12-01 (`24730214`, `24730143`, `24714399`) treat the infinitely-many-primes $k = 3$ case. We make no priority claim for the numerical witnesses or the $k = 3$ infinitude result; our contribution is the unified, pure-kernel Lean 4 formalization through $k = 13$ and $m = 14$.
+The [2026-12-30 survey](PRIOR_WORK.md) credits the original examples,
+prior formalizations, and computations. [OEIS A060427](https://oeis.org/A060427)
+uses positive indices. Andersen exhibited 14 intervals and
+[Lee](https://github.com/Paulee314/erdos1056) reported 15 and 16.
+We claim no priority for those witnesses, the three-interval infinitude
+result, or any least prime.
 
 ## Verification
 
-Requires `elan` (toolchain pinned in `lean-toolchain`) and Python 3:
+Use a Git checkout on Linux with Bash, Python 3.9+, GNU coreutils, g++
+with C++20 and OpenMP support, and elan. On a fresh checkout fetch the
+pinned Mathlib cache before the first run.
 
 ```bash
-bash verify.sh
+lake exe cache get
+./verify.sh
 ```
 
-`verify.sh` runs `scripts/lean_gate.py` (source scan, `lake build`, `lake-manifest.json` pin check, `leanchecker` replay of all 7 modules, and out-of-band axiom audit on all 21 listed theorems) followed by `checks/1056_check.py --self-test` and `checks/1056_check.py`.
+The script clears the local project build, keeps dependency caches, verifies
+the manifest pins, builds and replays all eight project modules including
+the import root, and audits 21 theorem dependencies both programmatically
+and with `#print axioms`. It runs the original witness checks, the new
+finite computations and planted faults, manifest coverage, and SHA-256
+verification. The census evaluates over 171 billion factorial terms and
+can take several minutes. Set `OMP_NUM_THREADS` to change the default of six.
 
-Licensed under Apache-2.0 (`LICENSE`). See `NOTICE` and `CITATION.cff`.
+Licensed under Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
